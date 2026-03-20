@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranking Vereadores Iracemápolis 2025</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f5f4f0; --bg3: #eeedea;
+    --text: #1a1a18; --text2: #5f5e5a; --text3: #888780;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
+    --green-bg: #eaf3de; --green-text: #27500a; --green-border: #3b6d11;
+    --yellow-bg: #faeeda; --yellow-text: #633806; --yellow-border: #ba7517;
+    --red-bg: #fcebeb; --red-text: #501313; --red-border: #a32d2d;
+    --blue-bg: #e6f1fb; --blue-text: #042c53; --blue-border: #185fa5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #2a2a27; --bg3: #323230;
+      --text: #e8e6de; --text2: #b4b2a9; --text3: #73726c;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+      --green-bg: #173404; --green-text: #c0dd97; --green-border: #3b6d11;
+      --yellow-bg: #412402; --yellow-text: #fac775; --yellow-border: #ba7517;
+      --red-bg: #501313; --red-text: #f7c1c1; --red-border: #a32d2d;
+      --blue-bg: #042c53; --blue-text: #b5d4f4; --blue-border: #185fa5;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); font-size: 14px; line-height: 1.6; padding: 2rem 1rem; }
+  .container { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; }
+  h2 { font-size: 16px; font-weight: 500; margin: 1.5rem 0 .8rem; }
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .tg { background: var(--green-bg); color: var(--green-text); }
+  .ty { background: var(--yellow-bg); color: var(--yellow-text); }
+  .tr { background: var(--red-bg); color: var(--red-text); }
+  .ti { background: var(--blue-bg); color: var(--blue-text); }
+  .mcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: .8rem 0; }
+  .mcard { background: var(--bg2); border-radius: 8px; padding: 12px 14px; }
+  .mcard .lbl { font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .mcard .val { font-size: 22px; font-weight: 500; }
+  .mcard .sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 1.2rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { font-size: 11px; font-weight: 500; color: var(--text2); text-align: left; padding: 7px 8px; border-bottom: 0.5px solid var(--border2); background: var(--bg2); }
+  td { padding: 7px 8px; border-bottom: 0.5px solid var(--border); vertical-align: middle; line-height: 1.5; }
+  .bar-bg { background: var(--border); border-radius: 3px; height: 7px; width: 80px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  .bar-fill { height: 7px; border-radius: 3px; }
+  .box { border-radius: 8px; padding: 12px 14px; margin: .7rem 0; font-size: 12px; line-height: 1.7; border: 0.5px solid; }
+  .box-ok   { border-color: var(--green-border);  background: var(--green-bg); }
+  .box-warn { border-color: var(--yellow-border); background: var(--yellow-bg); }
+  .box-red  { border-color: var(--red-border);    background: var(--red-bg); }
+  .box-info { border-color: var(--blue-border);   background: var(--blue-bg); }
+  .box-n    { border-color: var(--border);        background: var(--bg2); }
+  .box strong:first-child { display: block; margin-bottom: 4px; }
+  .score-pill { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 500; font-size: 12px; margin-right: 4px; flex-shrink: 0; }
+  .medal-1 { background: #BA7517; color: #fff; }
+  .medal-2 { background: #888780; color: #fff; }
+  .medal-3 { background: #553e1c; color: #fff; }
+  .tr-green  { background: rgba(59,109,17,0.05); }
+  .tr-yellow { background: rgba(186,117,23,0.05); }
+  .tr-red    { background: rgba(163,45,45,0.05); }
+  .note { font-size: 11px; color: var(--text3); line-height: 1.6; border-top: 0.5px solid var(--border); padding-top: .8rem; margin-top: .5rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--text2); align-items: center; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  .small-note { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  @media (max-width: 640px) { body { padding: 1rem .4rem; } table { font-size: 11px; } th, td { padding: 5px 5px; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Câmara Municipal de Iracemápolis</h1>
+  <p class="subtitle">Ranking de produtividade legislativa · 2025 (ano completo) + Jan–Mar 2026 · Fonte: SISCAM · Exportado em 20/03/2026</p>
+
+  <div class="box box-info">
+    <strong style="color:var(--blue-text)">📊 Base de dados</strong>
+    CSV exportado do SISCAM: <strong>750 proposituras — 2025 completo</strong>. Complementado com 163 proposituras de 2026 (jan–mar). Total analisado: <strong>913 registros</strong>. ✦ = vereador com mandato(s) anterior(es) na Câmara de Iracemápolis.
+  </div>
+
+  <div class="mcard-grid">
+    <div class="mcard"><div class="lbl">Total de proposituras 2025</div><div class="val">750</div><div class="sub">12 meses completos</div></div>
+    <div class="mcard"><div class="lbl">Indicações (manutenção urbana)</div><div class="val">456</div><div class="sub">61% do total</div></div>
+    <div class="mcard"><div class="lbl">Requerimentos fiscais</div><div class="val">171</div><div class="sub">único controle real do executivo</div></div>
+    <div class="mcard"><div class="lbl">PLs pelos vereadores</div><div class="val">~28</div><div class="sub">restante é de autoria do executivo</div></div>
+  </div>
+
+  <hr class="divider">
+  <h2>Ranking — 2025 (ano inteiro)</h2>
+
+  <div class="card" style="padding:0;overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">Vereador</th>
+        <th>Total</th><th>Ind.</th><th>Req.</th><th>PL</th><th>Moção</th>
+        <th>% Fiscal<br><span style="font-weight:400;font-size:10px">req ÷ total</span></th>
+        <th>Volume</th>
+        <th>Avaliação</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="tr-green">
+        <td><div style="display:flex;align-items:center;gap:6px"><span class="score-pill medal-1">1</span><div><strong>Lu Blumer</strong> ✦<br><span style="font-size:10px;color:var(--text3)">PP</span></div></div></td>
+        <td><strong>96</strong></td><td>37</td><td><strong style="color:var(--green-text)">50</strong></td><td>4</td><td>5</td>
+        <td><strong style="color:var(--green-text)">52%</strong><br><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#1D9E75"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:55%;background:#888780"></div></div></td>
+        <td><span class="tag tg">★★★ Excelente</span></td>
+      </tr>
+
+      <tr class="tr-green">
+        <td><div style="display:flex;align-items:center;gap:6px"><span class="score-pill medal-2">2</span><div><strong>Fábio Simão</strong> ✦<br><span style="font-size:10px;color:var(--text3)">REP</span></div></div></td>
+        <td><strong>58</strong></td><td>20</td><td><strong style="color:var(--green-text)">30</strong></td><td>1</td><td>4</td>
+        <td><strong style="color:var(--green-text)">52%</strong><br><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#1D9E75"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:33%;background:#888780"></div></div></td>
+        <td><span class="tag tg">★★★ Excelente</span></td>
+      </tr>
+
+      <tr class="tr-green">
+        <td><div style="display:flex;align-items:center;gap:6px"><span class="score-pill medal-3">3</span><div><strong>Payuca da Música</strong><br><span style="font-size:10px;color:var(--green-text)">PL · ★ melhor estreante</span></div></div></td>
+        <td><strong>174</strong></td><td>127</td><td><strong>34</strong></td><td>2</td><td>9</td>
+        <td>20%<br><div class="bar-bg"><div class="bar-fill" style="width:38%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#185FA5"></div></div></td>
+        <td><span class="tag tg">★★ Boa</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>Jean Ferreira</strong> ✦<br><span style="font-size:10px;color:var(--text3)">MDB · Presidente da Câmara</span></td>
+        <td><strong>61</strong></td><td>29</td>
+        <td>21<br><span style="font-size:10px;color:var(--yellow-text)">(8 são reqs. de pauta)</span></td>
+        <td>1</td><td>8</td>
+        <td>22%*<br><div class="bar-bg"><div class="bar-fill" style="width:42%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:35%;background:#888780"></div></div></td>
+        <td><span class="tag ti">★★ Presidência</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>Bráulio Rossetti Jr.</strong> ✦<br><span style="font-size:10px;color:var(--text3)">PL</span></td>
+        <td><strong>176</strong></td><td><strong style="color:var(--red-text)">146</strong></td><td>16</td><td>4</td><td>7</td>
+        <td><span style="color:var(--red-text)">9%</span><br><div class="bar-bg"><div class="bar-fill" style="width:17%;background:#E24B4A"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#185FA5"></div></div></td>
+        <td><span class="tag ty">★ Volume s/ foco</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>Dr. Marcos</strong><br><span style="font-size:10px;color:var(--text3)">PL</span></td>
+        <td><strong>99</strong></td><td>72</td><td>17</td><td>3</td><td>5</td>
+        <td>17%<br><div class="bar-bg"><div class="bar-fill" style="width:33%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:57%;background:#888780"></div></div></td>
+        <td><span class="tag ty">★ Médio</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>Belão</strong><br><span style="font-size:10px;color:var(--text3)">VE</span></td>
+        <td><strong>70</strong></td><td>44</td><td>18</td><td>2</td><td>5</td>
+        <td>26%<br><div class="bar-bg"><div class="bar-fill" style="width:50%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:40%;background:#888780"></div></div></td>
+        <td><span class="tag ty">★ Médio</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>Valdenito</strong> ✦<br><span style="font-size:10px;color:var(--text3)">PL</span></td>
+        <td><strong>62</strong></td><td>43</td><td>13</td><td>1</td><td>4</td>
+        <td>21%<br><div class="bar-bg"><div class="bar-fill" style="width:40%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:36%;background:#888780"></div></div></td>
+        <td><span class="tag ty">★ Médio</span></td>
+      </tr>
+
+      <tr>
+        <td><strong>João Cleber</strong> ✦<br><span style="font-size:10px;color:var(--text3)">MDB</span></td>
+        <td><strong>88</strong></td><td>48</td><td>19</td><td>6</td>
+        <td>13<br><span style="font-size:10px;color:var(--yellow-text)">(maioria aplausos esporte)</span></td>
+        <td>22%<br><div class="bar-bg"><div class="bar-fill" style="width:42%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:51%;background:#888780"></div></div></td>
+        <td><span class="tag ty">★ Médio</span></td>
+      </tr>
+
+      <tr class="tr-yellow">
+        <td><strong>Missionária Elaine</strong> ✦<br><span style="font-size:10px;color:var(--text3)">PODE</span></td>
+        <td><strong>87</strong></td><td>24</td>
+        <td>35<br><span style="font-size:10px;color:var(--yellow-text)">(vários são reqs. de pauta)</span></td>
+        <td>1</td><td><strong style="color:var(--red-text)">26</strong></td>
+        <td>40%*<br><div class="bar-bg"><div class="bar-fill" style="width:77%;background:#BA7517"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:50%;background:#888780"></div></div></td>
+        <td><span class="tag ty">★★ Ambígua</span></td>
+      </tr>
+
+      <tr class="tr-red">
+        <td><strong>Vitor Michel</strong><br><span style="font-size:10px;color:var(--text3)">PL · posse 15/01/2025</span></td>
+        <td><strong>39</strong></td><td>25</td><td>7</td><td>1</td><td>6</td>
+        <td><span style="color:var(--red-text)">18%</span><br><div class="bar-bg"><div class="bar-fill" style="width:35%;background:#E24B4A"></div></div></td>
+        <td><div class="bar-bg"><div class="bar-fill" style="width:22%;background:#E24B4A"></div></div></td>
+        <td><span class="tag tr">⚠ Abaixo</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+  <p class="small-note">* % fiscal com asterisco: ajustado descontando requerimentos de pauta/urgência regimental que não constituem fiscalização.</p>
+
+  <hr class="divider">
+  <h2>Composição da produção — 2025 completo</h2>
+  <div class="card">
+    <div style="position:relative;width:100%;height:290px"><canvas id="chart2025"></canvas></div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#185FA5"></span>Indicações</span>
+      <span><span class="legend-dot" style="background:#1D9E75"></span>Requerimentos</span>
+      <span><span class="legend-dot" style="background:#BA7517"></span>PLs</span>
+      <span><span class="legend-dot" style="background:#888780"></span>Moções / Títulos</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h2>O que os requerimentos revelam — qualidade real por vereador</h2>
+
+  <div class="box box-ok">
+    <strong style="color:var(--green-text)">★ Lu Blumer ✦ — fiscalizadora mais ativa da casa (50 requerimentos em 2025)</strong>
+    LGPD e acesso à informação, destinação da devolução do duodécimo da Câmara, castração animal, canil municipal, maus-tratos a animais, investigação do Instituto Avante Social (contrato suspeito — Lei 2.704/2025). Em 2026 também questionou a ausência da vacinação antirrábica e pediu o quadro de servidores da prefeitura. Padrão consistente: requerimentos que exigem documentos e prestação de contas — o instrumento usado como foi criado para ser usado.
+  </div>
+
+  <div class="box box-ok">
+    <strong style="color:var(--green-text)">★ Fábio Simão ✦ — melhor proporção qualidade/volume (30 req. de 58 total)</strong>
+    Processo judicial nº 1016631/2023, Pregão Presencial nº 16/2025, frota de veículos da prefeitura, uso de campos públicos por equipe externa de Limeira, contrato aditivo suspeito da Molise Serviços e Construções, critérios de vagas em escola municipal. Perfil focado em contratos e licitações — o tipo mais raro e valioso de fiscalização na câmara.
+  </div>
+
+  <div class="box box-ok">
+    <strong style="color:var(--green-text)">★ Payuca da Música — melhor estreante (174 proposituras, 34 requerimentos)</strong>
+    Recusa de exames de Ecocardiograma Fetal em violação à Lei Federal nº 14.598/2023, disponibilidade de Sertralina, neuropediatras nas UBSs, insalubridade das Agentes Comunitárias de Saúde. Volume alto com requerimentos substantivos sobre saúde pública e direitos trabalhistas. Desempenho acima do esperado para o início de mandato.
+  </div>
+
+  <div class="box box-n">
+    <strong>Jean Ferreira ✦ — Presidente com produção reduzida pela função</strong>
+    Como presidente, parte do trabalho não aparece em proposituras: pauta das sessões, atos administrativos, audiências públicas. Seus requerimentos de pauta são instrumentos regimentais de gestão, não fiscalização. Quando fiscaliza de verdade — como na CPI de 2023 sobre contrato irregular — mostra competência. A função de presidente deve ser considerada na avaliação.
+  </div>
+
+  <div class="box box-warn">
+    <strong style="color:var(--yellow-text)">⚠ Bráulio Rossetti Jr. ✦ — o paradoxo do volume</strong>
+    176 proposituras em 2025, mais 56 em 2026 parcial — maior produção bruta da câmara. Mas 146 das 176 (83%) são indicações de manutenção: tapa-buraco, capinação, poda de árvore, limpeza de praça. Apenas 16 requerimentos no ano inteiro, vários em co-autoria. Em 2026 apresentou e retirou 1 PL inconstitucional (competência da União). A atividade é de atendimento de demanda de vizinhança, não legislação.
+  </div>
+
+  <div class="box box-warn">
+    <strong style="color:var(--yellow-text)">⚠ Missionária Elaine ✦ — veterana com dado distorcido</strong>
+    Seus 35 "requerimentos" incluem pelo menos 8 pedidos de inclusão de itens em pauta — instrumentos regimentais, não fiscalização. Fez ainda um único requerimento pedindo a inclusão de 14 moções de uma só vez. Descontado isso, o % fiscal real cai para ~30%. Ponto mais negativo: 26 moções em 2025 — maior produtora de conteúdo cerimonial da câmara. Quando fiscaliza de verdade (RREO de saúde e educação em 2026), é relevante.
+  </div>
+
+  <div class="box box-red">
+    <strong style="color:var(--red-text)">⚠ Vitor Michel — menor entrega documentada da câmara</strong>
+    39 proposituras em 2025 — menos da metade da média dos colegas. Apenas 7 requerimentos no ano, a maioria em co-autoria sobre temas menores. Em 2026 apresentou 2 PLs e os retirou na mesma semana após a Procuradoria apontar que os serviços já existiam na rede municipal — falta de pesquisa prévia antes de legislar. Tomou posse 15 dias após os demais, mas isso não explica o déficit acumulado ao longo de todo 2025. Custo idêntico aos colegas: R$ 100.931/ano.
+  </div>
+
+  <hr class="divider">
+  <h2>Custo por propositura — quanto o município paga por cada ato em 2025</h2>
+
+  <div class="card" style="padding:0;overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Vereador</th>
+        <th>Total 2025</th>
+        <th>Custo / propositura</th>
+        <th>Observação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Bráulio Rossetti Jr.</strong> ✦</td><td>176</td><td style="color:var(--green-text)"><strong>R$ 573</strong></td><td>Barato por propositura — mas 83% são indicações simples</td></tr>
+      <tr><td><strong>Payuca da Música</strong></td><td>174</td><td>R$ 580</td><td>Baixo custo com qualidade equilibrada</td></tr>
+      <tr><td><strong>Dr. Marcos</strong></td><td>99</td><td>R$ 1.019</td><td>Médio</td></tr>
+      <tr><td><strong>Lu Blumer</strong> ✦</td><td>96</td><td>R$ 1.051</td><td style="color:var(--green-text)">Melhor custo-benefício real</td></tr>
+      <tr><td><strong>João Cleber</strong> ✦</td><td>88</td><td>R$ 1.147</td><td>Médio</td></tr>
+      <tr><td><strong>Missionária Elaine</strong> ✦</td><td>87</td><td>R$ 1.160</td><td>Distorcido pelas moções cerimoniais</td></tr>
+      <tr><td><strong>Belão</strong></td><td>70</td><td>R$ 1.442</td><td>Médio-alto</td></tr>
+      <tr><td><strong>Valdenito</strong> ✦</td><td>62</td><td>R$ 1.628</td><td>Alto — volume modesto</td></tr>
+      <tr><td><strong>Jean Ferreira</strong> ✦</td><td>61</td><td>R$ 1.654</td><td>Contextualizado pela função de presidente</td></tr>
+      <tr><td><strong>Fábio Simão</strong> ✦</td><td>58</td><td>R$ 1.740</td><td style="color:var(--green-text)">Justificado pela qualidade dos requerimentos</td></tr>
+      <tr class="tr-red"><td><strong>Vitor Michel</strong></td><td>39</td><td style="color:var(--red-text)"><strong>R$ 2.588</strong></td><td style="color:var(--red-text)">Mais caro por ato — menor volume e qualidade baixa</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small-note" style="margin-top:8px">Custo = subsídio anual bruto (R$ 100.931,38) ÷ total de proposituras em 2025. Não inclui encargos patronais (~35% adicionais).</p>
+
+  <hr class="divider">
+
+  <p class="note">
+    <strong>Fontes:</strong> SISCAM Câmara Municipal de Iracemápolis — CSV exportado em 20/03/2026 (750 registros 2025) + PDF 163 registros jan–mar 2026.
+    <strong>Metodologia:</strong> % fiscal = requerimentos reais ÷ total, excluindo requerimentos de pauta/urgência regimental.
+    Indicações conjuntas de todos os vereadores contadas individualmente para cada co-autor.
+    ✦ = vereador com mandato(s) anterior(es) confirmado(s) na Câmara de Iracemápolis.
+    Custo anual: R$ 6.469,96 × 12 + 13º + férias = R$ 100.931,38 (sem encargos patronais).
+  </p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = ['Lu Blumer','Fábio Simão','Payuca','Jean F.','Bráulio','Dr. Marcos','Belão','Valdenito','João Cleber','M. Elaine','Vitor M.'];
+const ind  = [37,  20, 127, 29, 146, 72, 44, 43, 48, 24, 25];
+const req  = [50,  30,  34, 21,  16, 17, 18, 13, 19, 35,  7];
+const pl   = [ 4,   1,   2,  1,   4,  3,  2,  1,  6,  1,  1];
+const moc  = [ 5,   4,   9,  8,   7,  5,  5,  4, 13, 26,  6];
+new Chart(document.getElementById('chart2025'), {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      { label: 'Indicações',       data: ind, backgroundColor: '#185FA5', borderRadius: 2, borderSkipped: false },
+      { label: 'Requerimentos',    data: req, backgroundColor: '#1D9E75', borderRadius: 2, borderSkipped: false },
+      { label: 'PLs',              data: pl,  backgroundColor: '#BA7517', borderRadius: 2, borderSkipped: false },
+      { label: 'Moções / Títulos', data: moc, backgroundColor: '#888780', borderRadius: 2, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
+      y: { stacked: true, ticks: { font: { size: 10 } }, grid: { color: 'rgba(128,128,128,0.1)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
